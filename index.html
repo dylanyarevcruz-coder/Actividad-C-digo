@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Discapacidad - Flashcards</title>
+    <style>
+        /* Estilos CSS */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f0f8ff; /* Fondo muy claro */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden; /* Para que los fuegos artificiales no generen scroll */
+        }
+
+        h1 {
+            color: #0077b6; /* Azul más oscuro para el título */
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        #name-input-container {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #name-input-container label {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        #user-name {
+            padding: 10px 15px;
+            font-size: 1.1em;
+            border: 2px solid #0077b6;
+            border-radius: 8px;
+            outline: none;
+            width: 250px;
+            text-align: center;
+        }
+
+        #user-name:focus {
+            border-color: #0099cc;
+            box-shadow: 0 0 8px rgba(0, 153, 204, 0.3);
+        }
+
+        #start-button {
+            padding: 10px 25px;
+            margin-top: 15px;
+            font-size: 1.2em;
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+        }
+
+        #start-button:hover {
+            background-color: #005a8b;
+            transform: translateY(-2px);
+        }
+
+
+        #flashcard-section {
+            display: none; /* Oculto al inicio */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        #flashcard-container {
+            position: relative;
+            width: 90%;
+            max-width: 700px; /* Aumentar el tamaño del contenedor de la flashcard */
+            height: 450px; /* Aumentar la altura */
+            perspective: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+            border-radius: 15px; /* Bordes más redondeados */
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center; /* Centrar verticalmente */
+            justify-content: center; /* Centrar horizontalmente */
+            padding: 25px; /* Aumentar padding */
+            box-sizing: border-box;
+            border-radius: 15px;
+            text-align: center;
+            line-height: 1.6; /* Aumentar interlineado */
+            font-size: 1.2em;
+            word-wrap: break-word; /* Para que el texto se ajuste */
+            overflow-y: auto; /* Para scroll si el texto es muy largo */
+        }
+
+        #card-front {
+            background-color: #87ceeb; /* Azul Celeste */
+            color: #333;
+            font-weight: bold;
+            font-size: 2em; /* Aumentar tamaño de la fuente del término */
+        }
+
+        #card-back {
+            background-color: #b0e0e6; /* Azul Celeste más claro */
+            color: #333;
+            transform: rotateY(180deg);
+            font-size: 1.3em; /* Aumentar tamaño de la fuente de la definición */
+            text-align: center; /* Centrar definición */
+            padding: 35px; /* Más padding para la definición */
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 750px; /* Ajustar al nuevo tamaño de la flashcard */
+            margin-top: 15px;
+        }
+
+        .nav-button {
+            background-color: #0077b6; /* Fondo azul para los botones */
+            color: white;
+            border: none;
+            border-radius: 50%; /* Botones circulares */
+            width: 60px; /* Tamaño de los botones */
+            height: 60px;
+            font-size: 2.5em; /* Tamaño de la flecha */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button:hover {
+            background-color: #005a8b;
+            transform: scale(1.05);
+        }
+
+        .nav-button:disabled {
+            background-color: #a0c4da;
+            cursor: default;
+            box-shadow: none;
+            transform: none;
+        }
+
+        #completion-message {
+            margin-top: 40px;
+            font-size: 2.5em; /* Mensaje más grande */
+            font-weight: bold;
+            color: #38b000; /* Verde para el mensaje */
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background-color: #f0fff0;
+            position: relative;
+            overflow: hidden;
+            display: none; /* Oculto por defecto */
+            box-shadow: 0 0 20px rgba(56, 176, 0, 0.5); /* Sombra brillante */
+            z-index: 10; /* Para que esté por encima de los fuegos artificiales */
+        }
+
+        #counter-display {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* Estilos para fuegos artificiales */
+        .firework {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(white 0%, orange 100%);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none; /* Para que no interfieran con clics */
+            animation: firework-rise 2s ease-out forwards;
+            z-index: 1; /* Detrás del mensaje */
+        }
+
+        .firework-explosion {
+            position: absolute;
+            background-color: currentColor; /* Usa el color del padre */
+            border-radius: 50%;
+            opacity: 0;
+            animation: firework-explode 0.8s ease-out forwards;
+        }
+
+        @keyframes firework-rise {
+            0% { transform: translate(-50%, 0); opacity: 1; bottom: 0; }
+            50% { transform: translate(-50%, -150vh); opacity: 1; }
+            100% { transform: translate(-50%, -200vh); opacity: 0; }
+        }
+
+        @keyframes firework-explode {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Tipos de Discapacidad</h1>
+
+    <div id="name-input-container">
+        <label for="user-name">Por favor, introduce tu nombre:</label>
+        <input type="text" id="user-name" placeholder="Tu nombre aquí">
+        <button id="start-button">Comenzar Ejercicio</button>
+    </div>
+
+    <div id="flashcard-section">
+        <div id="flashcard-container">
+            <div class="flashcard" id="flashcard">
+                <div class="card-face" id="card-front">Concepto</div>
+                <div class="card-face" id="card-back">Definición</div>
+            </div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button class="nav-button" id="prev-btn" disabled>&lt;</button>
+            <button class="nav-button" id="next-btn">&gt;</button>
+        </div>
+
+        <div id="counter-display"></div>
+    </div>
+
+    <div id="completion-message">
+        </div>
+
+    <script>
+        // Datos de las flashcards
+        const flashcardsData = [
+            {
+                term: "Discapacidad Intelectual",
+                definition: "Limitaciones significativas en el funcionamiento intelectual y en la conducta adaptativa, que afectan el aprendizaje, la resolución de problemas y la autonomía personal."
+            },
+            {
+                term: "Discapacidad Motriz",
+                definition: "Limitaciones en la movilidad o coordinación corporal que dificultan la manipulación, desplazamiento o participación en actividades escolares, requiriendo apoyos físicos o tecnológicos."
+            },
+            {
+                term: "Discapacidad Auditiva",
+                definition: "Pérdida total o parcial de la capacidad para percibir sonidos, lo que interfiere en la adquisición del lenguaje oral y la comunicación."
+            },
+            {
+                term: "Discapacidad Visual",
+                definition: "Reducción parcial o total de la visión que dificulta el acceso a la información visual, la lectura convencional y la orientación espacial."
+            },
+            {
+                term: "Trastorno del Espectro Autista (TEA)",
+                definition: "Alteraciones en la comunicación, la interacción social y la flexibilidad de comportamiento, que requieren entornos estructurados y apoyos especializados."
+            },
+            {
+                term: "Trastornos del Lenguaje y la Comunicación",
+                definition: "Dificultades para comprender, expresar o usar el lenguaje oral o escrito, afectando la interacción y el rendimiento escolar."
+            },
+            {
+                term: "Dificultades Específicas de Aprendizaje (DEA)",
+                definition: "Problemas en la lectura, escritura o cálculo —como dislexia, disgrafía o discalculia— sin que exista discapacidad intelectual o sensorial."
+            },
+            {
+                term: "Trastorno por Déficit de Atención (TDA)",
+                definition: "Dificultad predominante para mantener la atención sostenida y la concentración, sin la presencia significativa de hiperactividad o impulsividad."
+            },
+            {
+                term: "Trastorno por Déficit de Atención e Hiperactividad (TDAH)",
+                definition: "Dificultad para mantener la atención, controlar impulsos y/o regular la actividad motora, con presencia notable de hiperactividad en algunos casos."
+            },
+            {
+                term: "Trastornos Psicosociales",
+                definition: "Problemáticas emocionales, conductuales o sociales (ansiedad, depresión, conductas disruptivas, violencia familiar, etc.) que afectan el bienestar y el rendimiento escolar, y requieren intervención psicosocial y educativa."
+            },
+            {
+                term: "Trastornos del Desarrollo",
+                definition: "Retrasos o alteraciones en las áreas motora, cognitiva, social o del lenguaje detectadas en la infancia temprana, que impactan el desarrollo integral."
+            }
+        ];
+
+        // Variables del DOM y estado
+        let currentCardIndex = 0;
+        let userName = "Usuario"; // Nombre predeterminado
+        const flashcard = document.getElementById('flashcard');
+        const cardFront = document.getElementById('card-front');
+        const cardBack = document.getElementById('card-back');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const completionMessage = document.getElementById('completion-message');
+        const counterDisplay = document.getElementById('counter-display');
+        const totalCards = flashcardsData.length;
+        const nameInputContainer = document.getElementById('name-input-container');
+        const flashcardSection = document.getElementById('flashcard-section');
+        const startButton = document.getElementById('start-button');
+        const userNameInput = document.getElementById('user-name');
+
+        // Función para actualizar el contenido de la flashcard
+        function updateCard() {
+            const currentCard = flashcardsData[currentCardIndex];
+            cardFront.textContent = currentCard.term;
+            cardBack.innerHTML = `<strong>${currentCard.term}:</strong><br>${currentCard.definition}`; // Usamos innerHTML para el <br>
+            flashcard.classList.remove('flipped'); // Asegura que se muestre el término primero
+            updateNavigation();
+            updateCounter();
+            hideCompletionMessage();
+        }
+
+        // Función para iniciar el ejercicio
+        startButton.addEventListener('click', () => {
+            const enteredName = userNameInput.value.trim();
+            if (enteredName) {
+                userName = enteredName;
+            } else {
+                userName = "Usuario"; // Si no se introduce nombre, usa el predeterminado
+            }
+            nameInputContainer.style.display = 'none'; // Oculta la sección de nombre
+            flashcardSection.style.display = 'flex'; // Muestra la sección de flashcards
+            updateCard(); // Carga la primera tarjeta
+        });
+
+
+        // Función para voltear la tarjeta
+        flashcard.addEventListener('click', () => {
+            flashcard.classList.toggle('flipped');
+        });
+
+        // Función para avanzar a la siguiente tarjeta
+        nextBtn.addEventListener('click', () => {
+            if (currentCardIndex < totalCards - 1) {
+                currentCardIndex++;
+                updateCard();
+            } else if (currentCardIndex === totalCards - 1) {
+                showCompletionMessage();
+                nextBtn.disabled = true; // Deshabilita el botón al finalizar
+                prevBtn.disabled = true; // Deshabilita el botón también
+                flashcard.style.pointerEvents = 'none'; // Deshabilita voltear al finalizar
+            }
+        });
+
+        // Función para regresar a la tarjeta anterior
+        prevBtn.addEventListener('click', () => {
+            if (currentCardIndex > 0) {
+                currentCardIndex--;
+                updateCard();
+            }
+        });
+
+        // Función para actualizar el estado de los botones de navegación
+        function updateNavigation() {
+            prevBtn.disabled = (currentCardIndex === 0);
+            nextBtn.disabled = (currentCardIndex === totalCards - 1);
+        }
+
+        // Función para mostrar el mensaje de finalización y fuegos artificiales
+        function showCompletionMessage() {
+            completionMessage.innerHTML = `¡Felicidades, ${userName}, has concluido el ejercicio!`;
+            completionMessage.style.display = 'block';
+            flashcardSection.style.display = 'none'; // Oculta las flashcards al finalizar
+            
+            // Iniciar fuegos artificiales
+            for (let i = 0; i < 8; i++) { // Generar varios fuegos artificiales
+                setTimeout(() => createFirework(), i * 400); // Lanzarlos con un pequeño retraso
+            }
+        }
+
+        // Función para ocultar el mensaje de finalización
+        function hideCompletionMessage() {
+            completionMessage.style.display = 'none';
+        }
+
+        // Función para actualizar el contador de tarjetas
+        function updateCounter() {
+            counterDisplay.textContent = `Tarjeta ${currentCardIndex + 1} de ${totalCards}`;
+        }
+
+        // Función para crear un fuego artificial
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            document.body.appendChild(firework);
+
+            // Posición horizontal aleatoria
+            const startX = Math.random() * (window.innerWidth * 0.8) + (window.innerWidth * 0.1);
+            firework.style.left = `${startX}px`;
+            
+            // Colores aleatorios para la explosión
+            const colors = ['#FFD700', '#FF4500', '#ADFF2F', '#1E90FF', '#FF69B4', '#9370DB'];
+            const explosionColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // Cuando el cohete sube, prepararemos la explosión
+            firework.addEventListener('animationend', () => {
+                firework.remove(); // Elimina el cohete
+                createExplosion(startX, explosionColor); // Crea la explosión en la posición final
+            });
+        }
+
+        // Función para crear la explosión del fuego artificial
+        function createExplosion(x, color) {
+            const numParticles = 30 + Math.floor(Math.random() * 20); // Partículas aleatorias
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework-explosion';
+                particle.style.backgroundColor = color;
+                document.body.appendChild(particle);
+
+                const angle = Math.random() * 2 * Math.PI;
+                const distance = Math.random() * 100 + 50; // Distancia de la explosión
+                
+                // Posición final de la explosión (arriba, donde "explotó" el cohete)
+                const endY = window.innerHeight * 0.2; // Altura a la que explotan
+
+                particle.style.left = `${x + Math.cos(angle) * distance}px`;
+                particle.style.top = `${endY + Math.sin(angle) * distance}px`;
+                
+                // Tamaño y opacidad inicial
+                particle.style.width = '8px';
+                particle.style.height = '8px';
+                particle.style.opacity = '1';
+
+                // Configuración de la animación
+                particle.animate([
+                    { transform: 'scale(0)', opacity: 1 },
+                    { transform: 'scale(1)', opacity: 0 }
+                ], {
+                    duration: 800 + Math.random() * 400, // Duración aleatoria
+                    easing: 'ease-out',
+                    fill: 'forwards'
+                }).onfinish = () => particle.remove(); // Elimina la partícula al finalizar
+            }
+        }
+
+        // Inicializar la interfaz (solo el input de nombre al principio)
+        nameInputContainer.style.display = 'flex';
+        flashcardSection.style.display = 'none';
+        hideCompletionMessage();
+
+    </script>
+
+</body>
+</html>
