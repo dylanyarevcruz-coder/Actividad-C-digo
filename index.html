@@ -26,6 +26,7 @@
             text-align: center;
         }
 
+        /* --- Estilos para el Input de Nombre --- */
         #name-input-container {
             margin-bottom: 20px;
             display: flex;
@@ -49,11 +50,6 @@
             text-align: center;
         }
 
-        #user-name:focus {
-            border-color: #0099cc;
-            box-shadow: 0 0 8px rgba(0, 153, 204, 0.3);
-        }
-
         #start-button {
             padding: 10px 25px;
             margin-top: 15px;
@@ -71,7 +67,7 @@
             transform: translateY(-2px);
         }
 
-
+        /* --- Estilos para la Sección de Flashcards --- */
         #flashcard-section {
             display: none; /* Oculto al inicio */
             flex-direction: column;
@@ -82,8 +78,8 @@
         #flashcard-container {
             position: relative;
             width: 90%;
-            max-width: 700px; /* Aumentar el tamaño del contenedor de la flashcard */
-            height: 450px; /* Aumentar la altura */
+            max-width: 700px;
+            height: 450px;
             perspective: 1000px;
             margin-bottom: 20px;
         }
@@ -95,8 +91,8 @@
             transform-style: preserve-3d;
             transition: transform 0.6s;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
-            border-radius: 15px; /* Bordes más redondeados */
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
         }
 
         .flashcard.flipped {
@@ -109,50 +105,49 @@
             height: 100%;
             backface-visibility: hidden;
             display: flex;
-            align-items: center; /* Centrar verticalmente */
-            justify-content: center; /* Centrar horizontalmente */
-            padding: 25px; /* Aumentar padding */
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
             box-sizing: border-box;
             border-radius: 15px;
             text-align: center;
-            line-height: 1.6; /* Aumentar interlineado */
+            line-height: 1.6;
             font-size: 1.2em;
-            word-wrap: break-word; /* Para que el texto se ajuste */
-            overflow-y: auto; /* Para scroll si el texto es muy largo */
+            overflow-y: auto;
         }
 
         #card-front {
             background-color: #87ceeb; /* Azul Celeste */
             color: #333;
             font-weight: bold;
-            font-size: 2em; /* Aumentar tamaño de la fuente del término */
+            font-size: 2em;
         }
 
         #card-back {
             background-color: #b0e0e6; /* Azul Celeste más claro */
             color: #333;
             transform: rotateY(180deg);
-            font-size: 1.3em; /* Aumentar tamaño de la fuente de la definición */
-            text-align: center; /* Centrar definición */
-            padding: 35px; /* Más padding para la definición */
+            font-size: 1.3em;
+            text-align: center;
+            padding: 35px;
         }
 
         .navigation-buttons {
             display: flex;
             justify-content: space-between;
             width: 90%;
-            max-width: 750px; /* Ajustar al nuevo tamaño de la flashcard */
+            max-width: 750px;
             margin-top: 15px;
         }
 
         .nav-button {
-            background-color: #0077b6; /* Fondo azul para los botones */
+            background-color: #0077b6;
             color: white;
             border: none;
-            border-radius: 50%; /* Botones circulares */
-            width: 60px; /* Tamaño de los botones */
+            border-radius: 50%;
+            width: 60px;
             height: 60px;
-            font-size: 2.5em; /* Tamaño de la flecha */
+            font-size: 2.5em;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -173,26 +168,39 @@
             transform: none;
         }
 
-        #completion-message {
-            margin-top: 40px;
-            font-size: 2.5em; /* Mensaje más grande */
-            font-weight: bold;
-            color: #38b000; /* Verde para el mensaje */
-            text-align: center;
-            padding: 30px;
-            border-radius: 15px;
-            background-color: #f0fff0;
-            position: relative;
-            overflow: hidden;
-            display: none; /* Oculto por defecto */
-            box-shadow: 0 0 20px rgba(56, 176, 0, 0.5); /* Sombra brillante */
-            z-index: 10; /* Para que esté por encima de los fuegos artificiales */
-        }
-
         #counter-display {
             margin-top: 10px;
             font-size: 1.1em;
             color: #555;
+        }
+
+        /* --- Estilos para la Pantalla Final (Completion Screen) --- */
+        #completion-message-screen {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(240, 248, 255, 0.9); /* Fondo claro con transparencia */
+            backdrop-filter: blur(5px);
+            z-index: 100; /* Asegura que esté por encima de todo */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #completion-message {
+            font-size: 3em;
+            font-weight: bold;
+            color: #38b000;
+            text-align: center;
+            padding: 30px 40px;
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 0 30px rgba(56, 176, 0, 0.7);
+            z-index: 101; /* Por encima de los fuegos artificiales */
+            max-width: 90%;
         }
 
         /* Estilos para fuegos artificiales */
@@ -206,14 +214,14 @@
             background: radial-gradient(white 0%, orange 100%);
             border-radius: 50%;
             opacity: 0;
-            pointer-events: none; /* Para que no interfieran con clics */
+            pointer-events: none;
             animation: firework-rise 2s ease-out forwards;
-            z-index: 1; /* Detrás del mensaje */
+            z-index: 100;
         }
 
         .firework-explosion {
             position: absolute;
-            background-color: currentColor; /* Usa el color del padre */
+            background-color: currentColor;
             border-radius: 50%;
             opacity: 0;
             animation: firework-explode 0.8s ease-out forwards;
@@ -258,8 +266,11 @@
         <div id="counter-display"></div>
     </div>
 
-    <div id="completion-message">
-        </div>
+    <div id="completion-message-screen">
+        <div id="completion-message">
+            </div>
+    </div>
+
 
     <script>
         // Datos de las flashcards
@@ -290,7 +301,7 @@
             },
             {
                 term: "Dificultades Específicas de Aprendizaje (DEA)",
-                definition: "Problemas en la lectura, escritura o cálculo —como dislexia, disgrafía o discalculia— sin que exista discapacidad intelectual o sensorial."
+                definition: "Problemas en la lectura, escritura o cálculo —como dislexia, disgrafia o discalculia— sin que exista discapacidad intelectual o sensorial."
             },
             {
                 term: "Trastorno por Déficit de Atención (TDA)",
@@ -312,12 +323,13 @@
 
         // Variables del DOM y estado
         let currentCardIndex = 0;
-        let userName = "Usuario"; // Nombre predeterminado
+        let userName = "Usuario";
         const flashcard = document.getElementById('flashcard');
         const cardFront = document.getElementById('card-front');
         const cardBack = document.getElementById('card-back');
         const nextBtn = document.getElementById('next-btn');
         const prevBtn = document.getElementById('prev-btn');
+        const completionMessageScreen = document.getElementById('completion-message-screen');
         const completionMessage = document.getElementById('completion-message');
         const counterDisplay = document.getElementById('counter-display');
         const totalCards = flashcardsData.length;
@@ -330,8 +342,8 @@
         function updateCard() {
             const currentCard = flashcardsData[currentCardIndex];
             cardFront.textContent = currentCard.term;
-            cardBack.innerHTML = `<strong>${currentCard.term}:</strong><br>${currentCard.definition}`; // Usamos innerHTML para el <br>
-            flashcard.classList.remove('flipped'); // Asegura que se muestre el término primero
+            cardBack.innerHTML = `<strong>${currentCard.term}:</strong><br>${currentCard.definition}`;
+            flashcard.classList.remove('flipped');
             updateNavigation();
             updateCounter();
             hideCompletionMessage();
@@ -343,13 +355,12 @@
             if (enteredName) {
                 userName = enteredName;
             } else {
-                userName = "Usuario"; // Si no se introduce nombre, usa el predeterminado
+                userName = "Usuario";
             }
-            nameInputContainer.style.display = 'none'; // Oculta la sección de nombre
-            flashcardSection.style.display = 'flex'; // Muestra la sección de flashcards
-            updateCard(); // Carga la primera tarjeta
+            nameInputContainer.style.display = 'none';
+            flashcardSection.style.display = 'flex';
+            updateCard();
         });
-
 
         // Función para voltear la tarjeta
         flashcard.addEventListener('click', () => {
@@ -362,10 +373,8 @@
                 currentCardIndex++;
                 updateCard();
             } else if (currentCardIndex === totalCards - 1) {
+                // Al presionar Siguiente en la última tarjeta
                 showCompletionMessage();
-                nextBtn.disabled = true; // Deshabilita el botón al finalizar
-                prevBtn.disabled = true; // Deshabilita el botón también
-                flashcard.style.pointerEvents = 'none'; // Deshabilita voltear al finalizar
             }
         });
 
@@ -381,23 +390,30 @@
         function updateNavigation() {
             prevBtn.disabled = (currentCardIndex === 0);
             nextBtn.disabled = (currentCardIndex === totalCards - 1);
-        }
-
-        // Función para mostrar el mensaje de finalización y fuegos artificiales
-        function showCompletionMessage() {
-            completionMessage.innerHTML = `¡Felicidades, ${userName}, has concluido el ejercicio!`;
-            completionMessage.style.display = 'block';
-            flashcardSection.style.display = 'none'; // Oculta las flashcards al finalizar
-            
-            // Iniciar fuegos artificiales
-            for (let i = 0; i < 8; i++) { // Generar varios fuegos artificiales
-                setTimeout(() => createFirework(), i * 400); // Lanzarlos con un pequeño retraso
+            if (currentCardIndex === totalCards - 1) {
+                // Para que el botón de Siguiente se pueda presionar y active el mensaje final
+                nextBtn.disabled = false; 
             }
         }
 
-        // Función para ocultar el mensaje de finalización
+        // Función para mostrar la pantalla final y fuegos artificiales
+        function showCompletionMessage() {
+            completionMessage.innerHTML = `¡Felicidades, ${userName}, has concluido la actividad! 🥳`;
+            completionMessageScreen.style.display = 'flex';
+            
+            // Deshabilitar/Ocultar elementos de la actividad principal
+            flashcardSection.style.display = 'none'; 
+            flashcard.style.pointerEvents = 'none';
+
+            // Iniciar fuegos artificiales
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createFirework(), i * 400); 
+            }
+        }
+
+        // Función para ocultar la pantalla final
         function hideCompletionMessage() {
-            completionMessage.style.display = 'none';
+            completionMessageScreen.style.display = 'none';
         }
 
         // Función para actualizar el contador de tarjetas
@@ -405,11 +421,13 @@
             counterDisplay.textContent = `Tarjeta ${currentCardIndex + 1} de ${totalCards}`;
         }
 
-        // Función para crear un fuego artificial
+        // --- Funciones de Fuegos Artificiales ---
+
+        // Función para crear un fuego artificial (cohete)
         function createFirework() {
             const firework = document.createElement('div');
             firework.className = 'firework';
-            document.body.appendChild(firework);
+            completionMessageScreen.appendChild(firework); // Asegurarse de que el cohete esté en la pantalla final
 
             // Posición horizontal aleatoria
             const startX = Math.random() * (window.innerWidth * 0.8) + (window.innerWidth * 0.1);
@@ -419,49 +437,46 @@
             const colors = ['#FFD700', '#FF4500', '#ADFF2F', '#1E90FF', '#FF69B4', '#9370DB'];
             const explosionColor = colors[Math.floor(Math.random() * colors.length)];
 
-            // Cuando el cohete sube, prepararemos la explosión
+            // Cuando el cohete sube, prepara la explosión
             firework.addEventListener('animationend', () => {
-                firework.remove(); // Elimina el cohete
-                createExplosion(startX, explosionColor); // Crea la explosión en la posición final
+                firework.remove();
+                // La explosión ocurre cerca de la parte superior, donde el cohete terminó
+                createExplosion(startX, window.innerHeight * 0.2, explosionColor); 
             });
         }
 
         // Función para crear la explosión del fuego artificial
-        function createExplosion(x, color) {
-            const numParticles = 30 + Math.floor(Math.random() * 20); // Partículas aleatorias
+        function createExplosion(x, y, color) {
+            const numParticles = 30 + Math.floor(Math.random() * 20);
             for (let i = 0; i < numParticles; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'firework-explosion';
                 particle.style.backgroundColor = color;
-                document.body.appendChild(particle);
+                completionMessageScreen.appendChild(particle); // Agrega las partículas a la pantalla final
 
                 const angle = Math.random() * 2 * Math.PI;
-                const distance = Math.random() * 100 + 50; // Distancia de la explosión
+                const distance = Math.random() * 100 + 50;
                 
-                // Posición final de la explosión (arriba, donde "explotó" el cohete)
-                const endY = window.innerHeight * 0.2; // Altura a la que explotan
+                // Posición de la partícula después de la explosión
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
 
-                particle.style.left = `${x + Math.cos(angle) * distance}px`;
-                particle.style.top = `${endY + Math.sin(angle) * distance}px`;
-                
-                // Tamaño y opacidad inicial
-                particle.style.width = '8px';
-                particle.style.height = '8px';
-                particle.style.opacity = '1';
-
-                // Configuración de la animación
+                // Animación de dispersión
                 particle.animate([
-                    { transform: 'scale(0)', opacity: 1 },
-                    { transform: 'scale(1)', opacity: 0 }
+                    { transform: 'translate(0, 0) scale(0)', opacity: 1 },
+                    { 
+                        transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1)`, 
+                        opacity: 0 
+                    }
                 ], {
-                    duration: 800 + Math.random() * 400, // Duración aleatoria
+                    duration: 800 + Math.random() * 400,
                     easing: 'ease-out',
                     fill: 'forwards'
-                }).onfinish = () => particle.remove(); // Elimina la partícula al finalizar
+                }).onfinish = () => particle.remove();
             }
         }
 
-        // Inicializar la interfaz (solo el input de nombre al principio)
+        // Inicializar la interfaz
         nameInputContainer.style.display = 'flex';
         flashcardSection.style.display = 'none';
         hideCompletionMessage();
